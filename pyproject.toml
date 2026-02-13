@@ -1,0 +1,43 @@
+# git-log-mcp - FastMCP server exposing a `git_log` tool
+#
+# Written in 2026 by Amir Yalon <amir@seekingalpha.com>
+#
+# To the extent possible under law, the author(s) have dedicated all copyright
+# and related and neighboring rights to this software to the public domain
+# worldwide. This software is distributed without any warranty.
+#
+# You should have received a copy of the CC0 Public Domain Dedication along
+# with this software. If not, see
+# <http://creativecommons.org/publicdomain/zero/1.0/>.
+
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "git-log-mcp"
+version = "0.1.0"
+description = "FastMCP server exposing a `git_log` tool"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "CC0-1.0"
+dependencies = [
+  "fastmcp>=2.0.0",
+  "gitpython>=3.1.40",
+  "pydantic>=2.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+git-log-mcp = "git_log_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/git_log_mcp"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
